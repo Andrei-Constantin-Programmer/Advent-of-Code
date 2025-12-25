@@ -17,6 +17,7 @@
     <Compile Include="Challenge Solutions\Year 2025\ChallengeSolutionTests06.fs" />
     <Compile Include="Challenge Solutions\Year 2025\ChallengeSolutionTests07.fs" />
     <Compile Include="Challenge Solutions\Year 2025\ChallengeSolutionTests08.fs" />
+    <Compile Include="Challenge Solutions\Year 2025\ChallengeSolutionTests09.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
