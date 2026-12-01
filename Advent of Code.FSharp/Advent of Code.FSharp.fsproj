@@ -22,6 +22,8 @@
         <Compile Include="Challenge Solutions\Year 2025\ChallengeSolution07.fs" />
         <Compile Include="Challenge Solutions\Year 2025\ChallengeSolution08.fs" />
         <Compile Include="Challenge Solutions\Year 2025\ChallengeSolution09.fs" />
+        <Folder Include="Challenge Solutions\Year 2026\" />
+        <Compile Include="challenge solutions\year 2026\ChallengeSolution01.fs" />
         <Compile Include="FSharpSolutionMapper.fs" />
     </ItemGroup>
 
@@ -32,5 +34,7 @@
     <ItemGroup>
       <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
     </ItemGroup>
+
+    <ItemGroup />
 
 </Project>
