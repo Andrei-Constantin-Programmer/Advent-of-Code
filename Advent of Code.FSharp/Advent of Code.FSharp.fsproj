@@ -6,10 +6,13 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
 
-    <Target Name="AddTaskComments" BeforeTargets="Build">
-        <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\AddTaskComments.ps1&quot; -SolutionPath &quot;Challenge Solutions&quot;" />
-        <Message Text="Added comments with links to Advent of Code." Importance="High" />
-    </Target>
+	  <Target Name="UpdateDocumentation" BeforeTargets="Build">
+		  <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\Scripts\AddTaskComments.ps1&quot; -SolutionPath &quot;Challenge Solutions&quot;" />
+		  <Message Text="Added comments with links to Advent of Code." Importance="High" />
+
+		  <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\Scripts\Update-Readme.ps1&quot;" />
+		  <Message Text="Updated README with links to Advent of Code solutions." Importance="High" />
+	  </Target>
 
     <ItemGroup>
         <Compile Include="Utilities.fs" />
