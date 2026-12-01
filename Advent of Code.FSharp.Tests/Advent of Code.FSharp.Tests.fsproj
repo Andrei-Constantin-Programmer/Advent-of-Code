@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
@@ -19,6 +19,7 @@
     <Compile Include="Challenge Solutions\Year 2025\ChallengeSolutionTests07.fs" />
     <Compile Include="Challenge Solutions\Year 2025\ChallengeSolutionTests08.fs" />
     <Compile Include="Challenge Solutions\Year 2025\ChallengeSolutionTests09.fs" />
+    <Compile Include="Challenge Solutions\Year 2026\ChallengeSolutionTests02.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 

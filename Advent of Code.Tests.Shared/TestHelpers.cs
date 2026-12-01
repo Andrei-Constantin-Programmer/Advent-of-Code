@@ -5,6 +5,7 @@ namespace Advent_of_Code.Tests.Shared;
 public static class TestHelpers
 {
     public const string NotYetFinished = "Challenge not yet solved";
+    public const string TakesTooLong = "Takes too long";
 
     public static string[] GetInputFileContents(int year, int day)
     {

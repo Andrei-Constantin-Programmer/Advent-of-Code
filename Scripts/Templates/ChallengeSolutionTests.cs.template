@@ -1,0 +1,78 @@
+using Advent_of_Code.Challenge_Solutions.Year_{{YEAR}};
+using Advent_of_Code.Shared.Utilities;
+using Advent_of_Code.Tests.Shared;
+using NSubstitute;
+
+namespace Advent_of_Code.Tests.Challenge_Solutions.Year_{{YEAR}};
+
+public class ChallengeSolutionTests{{DAY_PADDED}}
+{
+    private readonly IConsole _consoleMock;
+    private readonly ISolutionReader<ChallengeSolution{{DAY_PADDED}}> _readerMock;
+
+    private readonly ChallengeSolution{{DAY_PADDED}} _challengeSolution;
+
+    private readonly string[] _sampleInput =
+    [
+        ""
+    ];
+
+    public ChallengeSolutionTests{{DAY_PADDED}}()
+    {
+        _consoleMock = Substitute.For<IConsole>();
+        _readerMock = Substitute.For<ISolutionReader<ChallengeSolution{{DAY_PADDED}}>>();
+
+        _readerMock.ReadLines()
+            .Returns(TestHelpers.GetInputFileContents({{YEAR}}, {{DAY}}));
+
+        _challengeSolution = new ChallengeSolution{{DAY_PADDED}}(_consoleMock, _readerMock);
+    }
+
+    [Fact(Skip = TestHelpers.NotYetFinished)]
+    public void SolveFirstPart_SampleInput()
+    {
+        // Arrange
+        _readerMock.ReadLines()
+            .Returns(_sampleInput);
+
+        // Act
+        _challengeSolution.SolveFirstPart();
+
+        // Assert
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+    }
+
+    [Fact(Skip = TestHelpers.NotYetFinished)]
+    public void SolveFirstPart_RealInput()
+    {
+        // Act
+        _challengeSolution.SolveFirstPart();
+
+        // Assert
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+    }
+
+    [Fact(Skip = TestHelpers.NotYetFinished)]
+    public void SolveSecondPart_SampleInput()
+    {
+        // Arrange
+        _readerMock.ReadLines()
+            .Returns(_sampleInput);
+
+        // Act
+        _challengeSolution.SolveSecondPart();
+
+        // Assert
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+    }
+
+    [Fact(Skip = TestHelpers.NotYetFinished)]
+    public void SolveSecondPart_RealInput()
+    {
+        // Act
+        _challengeSolution.SolveSecondPart();
+
+        // Assert
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+    }
+}

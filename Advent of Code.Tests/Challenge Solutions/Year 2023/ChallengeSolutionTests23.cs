@@ -88,7 +88,7 @@ public class ChallengeSolutionTests23
         _consoleMock.Received().WriteLine(Arg.Is(154));
     }
 
-    [Fact(Skip = "Takes too long")]
+    [Fact(Skip = TestHelpers.TakesTooLong)]
     public void SolveSecondPart_RealInput()
     {
         // Act

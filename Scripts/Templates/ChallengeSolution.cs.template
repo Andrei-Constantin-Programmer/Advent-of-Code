@@ -1,0 +1,20 @@
+// Task: https://adventofcode.com/{{YEAR}}/day/{{DAY}}
+
+using Advent_of_Code.Shared;
+using Advent_of_Code.Shared.Utilities;
+
+namespace Advent_of_Code.Challenge_Solutions.Year_{{YEAR}};
+
+public class ChallengeSolution{{DAY_PADDED}}(IConsole console, ISolutionReader<ChallengeSolution{{DAY_PADDED}}> reader)
+    : ChallengeSolution<ChallengeSolution{{DAY_PADDED}}>(console, reader)
+{
+    public override void SolveFirstPart()
+    {
+        Console.WriteLine($"Result: {0}");
+    }
+
+    public override void SolveSecondPart()
+    {
+        Console.WriteLine($"Result: {0}");
+    }
+}
