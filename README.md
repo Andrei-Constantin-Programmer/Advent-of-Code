@@ -17,6 +17,7 @@ The solutions to each year are in their own folder under Challenge Solutions. Be
 | 2023 | [Advent of Code 2023](https://adventofcode.com/2023) | [Solutions C#](https://github.com/Andrei-Constantin-Programmer/Advent-of-Code/tree/master/Advent%20of%20Code/Challenge%20Solutions/Year%202023) |
 | 2024 | [Advent of Code 2024](https://adventofcode.com/2024) | [Solutions C#](https://github.com/Andrei-Constantin-Programmer/Advent-of-Code/tree/master/Advent%20of%20Code/Challenge%20Solutions/Year%202024) |
 | 2025 | [Advent of Code 2025](https://adventofcode.com/2025) | [Solutions C#](https://github.com/Andrei-Constantin-Programmer/Advent-of-Code/tree/master/Advent%20of%20Code/Challenge%20Solutions/Year%202025) \| [Solutions F#](https://github.com/Andrei-Constantin-Programmer/Advent-of-Code/tree/master/Advent%20of%20Code.FSharp/Challenge%20Solutions/Year%202025) |
+| 2026 | [Advent of Code 2026](https://adventofcode.com/2026) | [Solutions C#](https://github.com/Andrei-Constantin-Programmer/Advent-of-Code/tree/master/Advent%20of%20Code/Challenge%20Solutions/Year%202026) \| [Solutions F#](https://github.com/Andrei-Constantin-Programmer/Advent-of-Code/tree/master/Advent%20of%20Code.FSharp/Challenge%20Solutions/Year%202026) |
 
 ## Launching the program
 * Clone the solution.  
