@@ -28,10 +28,11 @@ module ChallengeSolution02 =
             | 'v' -> WaypointColour.Violet
             | _   -> failwith $"Unknown WaypointColour {c}"
         
-        let numberOfColours = 6
+        let numberOfColours =
+            Enum.GetValues<WaypointColour>()
+            |> Array.length
 
     type Solution(getInput: unit -> string list, writeLine: string -> unit) =
-
         let readProgram() =
             (getInput()[0]).ToCharArray()
             |> Array.map WaypointColour.ofChar
@@ -48,23 +49,10 @@ module ChallengeSolution02 =
                 difference
                 |> modulo WaypointColour.numberOfColours
 
-        let rec traverse (instructions: WaypointColour list) (distance: int) (currentPosition: WaypointColour) : int =
-            match instructions with
-            | [] -> distance
-            | i :: remainingInstructions ->
-                let newDistance = 
-                    distanceToNext currentPosition i
-                    |> (+) distance
-
-                traverse remainingInstructions newDistance i
-
-        let flattenGroupedInstruction skipFirst groupedInstruction =
-            groupedInstruction
-            |> snd
-            |> fun x -> 
-                if skipFirst then 
-                    x - 1 
-                else x
+        let flattenGroupedInstruction skipFirst (_, count) =
+            match skipFirst with
+                | true  -> count - 1
+                | false -> count
             |> (*) WaypointColour.numberOfColours
 
         let rec traverseWithReprogramming (groupedInstructions: (WaypointColour * int) list) (distance: int) (currentPosition: WaypointColour) : int =
@@ -90,28 +78,29 @@ module ChallengeSolution02 =
         member _.SolveFirstPart() =
             let program = readProgram()
             let initialPosition = WaypointColour.Red
-            let distanceTravelled = traverse program 0 initialPosition
+            let distanceTravelled =
+                initialPosition :: program
+                |> List.pairwise
+                |> List.sumBy (fun (current, next) -> distanceToNext current next)
 
             writeLine $"Result: {distanceTravelled}"
 
-        member _.SolveSecondPart() : unit =
-            let groupedInstructions = 
-                readProgram()
-                |> List.groupBy id
-                |> List.map (fun (colour, waypoints) -> colour, waypoints |> List.length)
+        member _.SolveSecondPart() =
+            let groupedInstructions = readProgram() |> List.countBy id
 
             let initialPosition = WaypointColour.Red
+
+            let initialPositionInstruction, remainingInstructions =
+                groupedInstructions
+                |> List.partition (fst >> (=) initialPosition)
+
             let initialPositionDistance = 
-                groupedInstructions 
-                |> List.tryFind (fst >> (=) initialPosition)
+                initialPositionInstruction
+                |> List.tryExactlyOne
                 |> Option.map (flattenGroupedInstruction false)
                 |> Option.defaultValue 0
 
-            let groupedInstructions =
-                groupedInstructions
-                |> List.filter (fst >> (<>) initialPosition)
-
-            let distanceTravelled = traverseWithReprogramming groupedInstructions initialPositionDistance initialPosition
+            let distanceTravelled = traverseWithReprogramming remainingInstructions initialPositionDistance initialPosition
 
             writeLine $"Result: {distanceTravelled}"
 

@@ -4,6 +4,7 @@
         <TargetFramework>net9.0</TargetFramework>
         <RootNamespace>Advent_of_Code.FSharp</RootNamespace>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+			  <PlatformTarget>x64</PlatformTarget>
     </PropertyGroup>
 
 	  <Target Name="UpdateDocumentation" BeforeTargets="Build">
