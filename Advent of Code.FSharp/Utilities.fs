@@ -12,3 +12,5 @@ let parseInt : string -> int option =
         | false, _    -> None
 
 let failwithMalformedInput() = failwith "Malformed input"
+
+let modulo m n = (n % m + m) % m
