@@ -12,10 +12,21 @@ public class ChallengeSolutionTests02
 
     private readonly ChallengeSolution02 _challengeSolution;
 
-    private readonly string[] _sampleInput =
-    [
-        ""
-    ];
+    public static TheoryData<string[], int> SampleInputsPartOne => new()
+    {
+        { ["obbvb"],  16 },
+        { ["roygbv"], 11 },
+        { ["vbgyor"], 30 },
+        { ["vvvvvv"], 35 }
+    };
+
+    public static TheoryData<string[], int> SampleInputsPartTwo => new()
+    {
+        { ["rybryb"],             32 },
+        { ["vrvbvg"],             33 },
+        { ["groovyyoyo"],         55 },
+        { ["roygbvroygbvroygbv"], 103 }
+    };
 
     public ChallengeSolutionTests02()
     {
@@ -28,51 +39,53 @@ public class ChallengeSolutionTests02
         _challengeSolution = new ChallengeSolution02(_consoleMock, _readerMock);
     }
 
-    [Fact(Skip = TestHelpers.NotYetFinished)]
-    public void SolveFirstPart_SampleInput()
+    [Theory]
+    [MemberData(nameof(SampleInputsPartOne))]
+    public void SolveFirstPart_SampleInput(string[] sampleInput, int expectedResult)
     {
         // Arrange
         _readerMock.ReadLines()
-            .Returns(_sampleInput);
+            .Returns(sampleInput);
 
         // Act
         _challengeSolution.SolveFirstPart();
 
         // Assert
-        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(expectedResult)));
     }
 
-    [Fact(Skip = TestHelpers.NotYetFinished)]
+    [Fact]
     public void SolveFirstPart_RealInput()
     {
         // Act
         _challengeSolution.SolveFirstPart();
 
         // Assert
-        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(3840)));
     }
 
-    [Fact(Skip = TestHelpers.NotYetFinished)]
-    public void SolveSecondPart_SampleInput()
+    [Theory]
+    [MemberData(nameof(SampleInputsPartTwo))]
+    public void SolveSecondPart_SampleInput(string[] sampleInput, int expectedResult)
     {
         // Arrange
         _readerMock.ReadLines()
-            .Returns(_sampleInput);
+            .Returns(sampleInput);
 
         // Act
         _challengeSolution.SolveSecondPart();
 
         // Assert
-        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(expectedResult)));
     }
 
-    [Fact(Skip = TestHelpers.NotYetFinished)]
+    [Fact]
     public void SolveSecondPart_RealInput()
     {
         // Act
         _challengeSolution.SolveSecondPart();
 
         // Assert
-        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(-1)));
+        _consoleMock.Received().WriteLine(Arg.Is<string>(s => s.ContainsInt(6493)));
     }
 }
