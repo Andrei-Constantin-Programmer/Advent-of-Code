@@ -8,7 +8,7 @@ open TestExtensions
 
 module ChallengeSolutionTests04 =
 
-    let getSampleInput() : string list =
+    let getSampleInput1() : string list =
         [
             "rgbrgbrgbr"
             "?rv"
@@ -18,6 +18,24 @@ module ChallengeSolutionTests04 =
             "???"
         ]
 
+    let getSampleInput2() : string list =
+        [
+            "rro??"
+            "?g"
+            "?g???"
+            "??r?????"
+            "??g?"
+            "??"
+            "yy?v?o"
+            "???v"
+            "b?g??"
+            "?y??v?or"
+            "????r?o"
+            "??"
+            "?????"
+            "?r??v?r"
+        ]
+
     let getRealInput() : string list = TestHelpers.GetInputFileContents(2026, 4) |> List.ofArray
 
     [<Fact>]
@@ -25,7 +43,7 @@ module ChallengeSolutionTests04 =
         // Arrange
         let writeLineFake = WriteLineFake()
 
-        let challengeSolution = Solution(getSampleInput, writeLineFake.WriteLine)
+        let challengeSolution = Solution(getSampleInput1, writeLineFake.WriteLine)
 
         // Act
         challengeSolution.SolveFirstPart()
@@ -46,20 +64,20 @@ module ChallengeSolutionTests04 =
         // Assert
         writeLineFake.VerifyCalledContainingInt 7973 1
 
-    [<Fact(Skip = TestHelpers.NotYetFinished)>]
+    [<Fact>]
     let ``SolveSecondPart with sample input`` () =
         // Arrange
         let writeLineFake = WriteLineFake()
 
-        let challengeSolution = Solution(getSampleInput, writeLineFake.WriteLine)
+        let challengeSolution = Solution(getSampleInput2, writeLineFake.WriteLine)
 
         // Act
         challengeSolution.SolveSecondPart()
 
         // Assert
-        writeLineFake.VerifyCalledContainingInt (-1) 1
+        writeLineFake.VerifyCalledContainingInt 16 1
 
-    [<Fact(Skip = TestHelpers.NotYetFinished)>]
+    [<Fact>]
     let ``SolveSecondPart with real input``() =
         // Arrange
         let writeLineFake = WriteLineFake()

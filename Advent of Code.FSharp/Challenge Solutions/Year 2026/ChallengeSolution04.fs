@@ -14,18 +14,48 @@ module ChallengeSolution04 =
 
     let allColours = [ 'r'; 'o'; 'y'; 'g'; 'b'; 'v' ]
 
-    let rec getWildcardCombinations index (patterns: (char list) list) (basePattern: string) =
+    let getColoursForIndex (index: int) (barcode: string) =
+        if barcode[index] = WildcardColour then
+            allColours
+        else
+            barcode[index] |> List.singleton
+
+    let rec getPossibleWildcardColours index patternLength (barcode: string) =
+        let rec innerLoop index possibleColours =
+            if index >= barcode.Length || possibleColours |> List.isEmpty then
+                possibleColours
+            else
+                let validColours =
+                    if barcode[index] = WildcardColour then
+                        possibleColours
+                    else
+                        possibleColours
+                        |> List.filter ((=) barcode[index])
+                
+                innerLoop (index + patternLength) validColours
+        
+        innerLoop index allColours
+
+    let rec getWildcardCombinations index (barcode: string) (patterns: (char list) list) (basePattern: string) =
         if index >= basePattern.Length then
             patterns
         else
-            let combinations =
-                if basePattern[index] <> WildcardColour then
-                    patterns 
-                    |> List.map (fun pattern -> pattern @ [basePattern[index]])
+            let possibleColours = getPossibleWildcardColours index basePattern.Length barcode
+
+            let validColours =
+                if basePattern[index] = WildcardColour then
+                    possibleColours
                 else
-                    patterns
-                    |> List.collect (fun pattern -> allColours |> List.map (fun colour -> pattern @ [colour]))
-            getWildcardCombinations (index + 1) combinations basePattern
+                    possibleColours
+                    |> List.filter ((=) basePattern[index])
+
+            Console.WriteLine($"Patterns: {patterns.Length}")
+
+            let combinations =
+                patterns
+                |> List.collect (fun pattern -> validColours |> List.map (fun colour -> pattern @ [colour]))
+
+            getWildcardCombinations (index + 1) barcode combinations basePattern
             
     let repeatPattern (length: int) (pattern: string) =
         Array.init length (fun i -> pattern[i % pattern.Length])
@@ -50,9 +80,12 @@ module ChallengeSolution04 =
             |> Seq.forall (fun (pColor, bColor) -> pColor = bColor || pColor = WildcardColour)
 
     let rec getMinRepeatingPattern (index: int) (pattern: string) (barcode: string) =
+        if (index >= barcode.Length) then
+            failwith $"Didn't find pattern for barcode {barcode}"
+
         let patternsToCheck =
             barcode[0..index]
-            |> getWildcardCombinations 0 (String.Empty |> Seq.toList |> List.singleton)
+            |> getWildcardCombinations 0 barcode (String.Empty |> Seq.toList |> List.singleton)
             |> List.map (Array.ofList >> System.String)
 
         match patternsToCheck |> List.tryFind (doesPatternMatchWholeBarcode barcode) with
@@ -71,7 +104,13 @@ module ChallengeSolution04 =
             writeLine $"Result: {totalInstructions}"
 
         member _.SolveSecondPart() : unit =
-            writeLine $"Result: {0}"
+            let totalInstructions = 
+                getInput()
+                |> String.concat String.Empty
+                |> getMinRepeatingPattern 0 String.Empty
+                |> String.length
+
+            writeLine $"Result: {totalInstructions}"
 
     type ChallengeSolution04(console: IConsole, reader: ISolutionReader<ChallengeSolution04>) =
         inherit ChallengeSolution<ChallengeSolution04>(console, reader)
