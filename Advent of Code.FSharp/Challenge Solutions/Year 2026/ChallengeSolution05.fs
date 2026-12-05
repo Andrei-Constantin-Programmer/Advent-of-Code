@@ -73,21 +73,18 @@ module ChallengeSolution05 =
     let getValueButtonValues =
         List.choose (function | ValueButton x -> Some x | _ -> None)
 
-    let getSumOfPossibleValues maxPresses buttons =
+    let getPossibleValues maxPresses buttons =
         let rec innerLoop press (pressesSoFar: Button list) display =
-            let value =
+            display ::
                 (if press >= maxPresses then
-                    0
+                    []
                 else
                     buttons
-                    |> Array.map (fun button -> 
+                    |> List.collect (fun button -> 
                         tryApplyButton button display
                         |> function
-                        | None -> 0
-                        | Some nextDisplay -> innerLoop (press + 1) (pressesSoFar @ [button]) nextDisplay)
-                    |> Array.sum)
-                |> (+) (display |> CharList.parseInt)
-            value
+                        | None -> []
+                        | Some nextDisplay -> innerLoop (press + 1) (pressesSoFar @ [button]) nextDisplay))
 
         innerLoop 0 [] ['0']
 
@@ -97,7 +94,11 @@ module ChallengeSolution05 =
                 getInput()[0]
                 |> String.split ' '
                 |> Array.map parseButton
-                |> getSumOfPossibleValues 3
+                |> Array.toList
+                |> getPossibleValues 3
+                |> List.map CharList.parseInt
+                |> List.distinct
+                |> List.sum
 
             writeLine $"Result: {sum}"
 

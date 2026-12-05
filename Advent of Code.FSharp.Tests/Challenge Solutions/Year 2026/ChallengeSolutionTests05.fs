@@ -28,7 +28,7 @@ module ChallengeSolutionTests05 =
         // Assert
         writeLineFake.VerifyCalledContainingInt 4268 1
 
-    [<Fact(Skip = TestHelpers.NotYetFinished)>]
+    [<Fact>]
     let ``SolveFirstPart with real input``() =
         // Arrange
         let writeLineFake = WriteLineFake()
@@ -39,7 +39,7 @@ module ChallengeSolutionTests05 =
         challengeSolution.SolveFirstPart()
 
         // Assert
-        writeLineFake.VerifyCalledContainingInt (-1) 1
+        writeLineFake.VerifyCalledContainingInt 14502 1
 
     [<Fact(Skip = TestHelpers.NotYetFinished)>]
     let ``SolveSecondPart with sample input`` () =
