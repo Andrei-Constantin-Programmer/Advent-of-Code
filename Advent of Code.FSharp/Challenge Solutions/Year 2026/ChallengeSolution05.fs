@@ -35,7 +35,7 @@ module ChallengeSolution05 =
         >> Array.map parseButton
         >> Array.toList
 
-    let tryApplyButton button (display: char list) =
+    let tryApplyButton (display: char list) button =
         match button with
         | ValueButton x ->
             match display with
@@ -80,33 +80,30 @@ module ChallengeSolution05 =
 
     let getPossibleValuesWithMaxPresses displayCondition maxPresses buttons =
 
-        let valuesDiscovered = Dictionary<char list, int>()
+        let valuesDiscovered = HashSet<char list>()
 
-        let rec innerLoop press display =
-            match valuesDiscovered.TryGetValue display with
-            | true, presses when presses <= press -> []
-            | _ ->
-                if display |> displayCondition |> not then
-                    []
-                elif press >= maxPresses then
-                    valuesDiscovered[display] <- press
-                    display |> List.singleton
+        let rec innerLoop press (displays: char list list) =
+            if displays.IsEmpty then
+                ()
+            else
+                do displays |> List.iter (valuesDiscovered.Add >> ignore)
+
+                if press >= maxPresses then
+                    ()
                 else
-                    valuesDiscovered[display] <- press
-                    
-                    let nextPresses =
-                        buttons
-                        |> List.collect (fun button -> 
-                            tryApplyButton button display
-                            |> function
-                            | None -> []
-                            | Some nextDisplay -> innerLoop (press + 1) nextDisplay)
+                    let nextDisplays =
+                        displays
+                        |> List.collect (fun display ->
+                            buttons 
+                            |> List.choose (tryApplyButton display))
+                        |> List.distinct
+                        |> List.filter (valuesDiscovered.Contains >> not)
+                        |> List.filter displayCondition
 
-                    display :: nextPresses
+                    do innerLoop (press + 1) nextDisplays
 
-        innerLoop 0 initialDisplay |> ignore
-
-        valuesDiscovered.Keys |> Seq.toList
+        do innerLoop 0 [initialDisplay]
+        valuesDiscovered |> Seq.toList
 
     let sumDisplayValues =
         List.map CharList.parseInt
