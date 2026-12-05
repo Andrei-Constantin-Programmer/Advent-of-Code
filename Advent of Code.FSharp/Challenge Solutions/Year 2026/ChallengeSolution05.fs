@@ -26,8 +26,8 @@ module ChallengeSolution05 =
         | Regex @"^\[/(\d)\]$"  [digit] -> DivideButton   (digit |> int)
         | Regex @"^\[(\d)->(\d)\]$" [replace; replacement] -> 
             ReplaceButton (replace[0], replacement[0])
-        | Regex @"[oct]"  [] -> OctalButton
-        | Regex @"[bksp]" [] -> BackspaceButton
+        | Regex @"^\[oct\]$"  [] -> OctalButton
+        | Regex @"^\[bksp\]$" [] -> BackspaceButton
         | unknownPattern -> failwith $"Cannot parse button {unknownPattern}"
 
     let parseButtons =
@@ -78,54 +78,53 @@ module ChallengeSolution05 =
                 else 
                     Some list
 
-    let getPossibleValuesWithMaxPresses displayCondition maxPresses buttons =
+    let getPossibleValuesWithMaxPresses isValidDisplay maxPresses buttons =
+        let rec bfs pressCount visited frontier =
+            let visited = Set.union visited frontier
 
-        let valuesDiscovered = HashSet<char list>()
-
-        let rec innerLoop press (displays: char list list) =
-            if displays.IsEmpty then
-                ()
+            if frontier.IsEmpty || pressCount >= maxPresses then
+                visited
             else
-                do displays |> List.iter (valuesDiscovered.Add >> ignore)
+                let nextFrontier =
+                    frontier
+                    |> Seq.collect (fun display ->
+                        let tryApply = tryApplyButton display
+                        buttons |> List.choose tryApply)
+                    |> Set.ofSeq
+                    |> Set.filter isValidDisplay
+                    |> Set.difference <| visited
 
-                if press >= maxPresses then
-                    ()
-                else
-                    let nextDisplays =
-                        displays
-                        |> List.collect (fun display ->
-                            buttons 
-                            |> List.choose (tryApplyButton display))
-                        |> List.distinct
-                        |> List.filter (valuesDiscovered.Contains >> not)
-                        |> List.filter displayCondition
+                bfs (pressCount + 1) visited nextFrontier
 
-                    do innerLoop (press + 1) nextDisplays
-
-        do innerLoop 0 [initialDisplay]
-        valuesDiscovered |> Seq.toList
+        bfs 0 Set.empty (initialDisplay |> Set.singleton)
 
     let sumDisplayValues =
-        List.map CharList.parseInt
-        >> List.sum
+        Seq.map CharList.parseInt
+        >> Seq.sum
 
     type Solution(getInput: unit -> string list, writeLine: string -> unit) =
         member _.SolveFirstPart() =
             let maxPresses = 3
+            let isValidDisplay = (fun _ -> true)
+
             let sum =
                 getInput()[0]
                 |> parseButtons
-                |> getPossibleValuesWithMaxPresses (fun _ -> true) maxPresses
+                |> getPossibleValuesWithMaxPresses isValidDisplay maxPresses
                 |> sumDisplayValues
 
             writeLine $"Result: {sum}"
 
         member _.SolveSecondPart() : unit =
+            let maxPresses = Int32.MaxValue
             let maxDisplaySize = 4
+            let isValidDisplay = fun (list: 'a list) -> 
+                list.Length <= maxDisplaySize
+
             let sum =
                 getInput()[0]
                 |> parseButtons
-                |> getPossibleValuesWithMaxPresses (List.length >> (>=) maxDisplaySize) Int32.MaxValue
+                |> getPossibleValuesWithMaxPresses isValidDisplay maxPresses
                 |> sumDisplayValues
 
             writeLine $"Result: {sum}"
