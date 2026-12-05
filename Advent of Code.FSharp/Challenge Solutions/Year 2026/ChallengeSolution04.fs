@@ -20,7 +20,7 @@ module ChallengeSolution04 =
         else
             barcode[index] |> List.singleton
 
-    let rec getPossibleWildcardColours index patternLength (barcode: string) =
+    let rec getPossibleWildcardColours (index: int) (patternLength: int) (barcode: string) =
         let rec innerLoop index possibleColours =
             if index >= barcode.Length || possibleColours |> List.isEmpty then
                 possibleColours
@@ -36,61 +36,25 @@ module ChallengeSolution04 =
         
         innerLoop index allColours
 
-    let rec getWildcardCombinations index (barcode: string) (patterns: (char list) list) (basePattern: string) =
-        if index >= basePattern.Length then
-            patterns
-        else
-            let possibleColours = getPossibleWildcardColours index basePattern.Length barcode
+    let tryGetRepeatingPattern (barcode: string) (patternLength: int) =
+        let rec innerLoop index pattern =
+            if index >= patternLength then
+                pattern
+                |> List.rev
+                |> Array.ofList
+                |> System.String
+                |> Some
+            else
+                match getPossibleWildcardColours index patternLength barcode with
+                | colour :: _ -> innerLoop (index + 1) (colour :: pattern)
+                | [] -> None
+    
+        innerLoop 0 []
 
-            let validColours =
-                if basePattern[index] = WildcardColour then
-                    possibleColours
-                else
-                    possibleColours
-                    |> List.filter ((=) basePattern[index])
-
-            Console.WriteLine($"Patterns: {patterns.Length}")
-
-            let combinations =
-                patterns
-                |> List.collect (fun pattern -> validColours |> List.map (fun colour -> pattern @ [colour]))
-
-            getWildcardCombinations (index + 1) barcode combinations basePattern
-            
-    let repeatPattern (length: int) (pattern: string) =
-        Array.init length (fun i -> pattern[i % pattern.Length])
-        |> System.String
-
-    let doesPatternMatchWholeBarcode (barcode: string) (pattern: string) =
-        if pattern.Length > barcode.Length then
-            false
-        elif pattern = barcode then
-            true
-        else
-            let lengthDiff = barcode.Length - pattern.Length
-
-            let patternFullSize =
-                if lengthDiff <> 0 then
-                    repeatPattern (pattern.Length + lengthDiff) pattern
-                else
-                    pattern
-            
-            patternFullSize
-            |> Seq.zip barcode
-            |> Seq.forall (fun (pColor, bColor) -> pColor = bColor || pColor = WildcardColour)
-
-    let rec getMinRepeatingPattern (index: int) (pattern: string) (barcode: string) =
-        if (index >= barcode.Length) then
-            failwith $"Didn't find pattern for barcode {barcode}"
-
-        let patternsToCheck =
-            barcode[0..index]
-            |> getWildcardCombinations 0 barcode (String.Empty |> Seq.toList |> List.singleton)
-            |> List.map (Array.ofList >> System.String)
-
-        match patternsToCheck |> List.tryFind (doesPatternMatchWholeBarcode barcode) with
-        | Some successfulPattern -> successfulPattern
-        | None -> getMinRepeatingPattern (index + 1) pattern barcode
+    let rec getMinRepeatingPattern (barcode: string) =
+        Seq.init barcode.Length ((+) 1)
+        |> Seq.tryPick (tryGetRepeatingPattern barcode)
+        |> Option.defaultWith (fun _ -> failwith $"No pattern found for barcode {barcode}")
 
     type Solution(getInput: unit -> string list, writeLine: string -> unit) =
         member _.SolveFirstPart() =
@@ -98,7 +62,7 @@ module ChallengeSolution04 =
                 getInput()
                 |> List.filter ((<>) String.Empty)
                 |> List.sumBy (
-                    getMinRepeatingPattern 0 String.Empty 
+                    getMinRepeatingPattern
                     >> String.length)
 
             writeLine $"Result: {totalInstructions}"
@@ -107,7 +71,7 @@ module ChallengeSolution04 =
             let totalInstructions = 
                 getInput()
                 |> String.concat String.Empty
-                |> getMinRepeatingPattern 0 String.Empty
+                |> getMinRepeatingPattern
                 |> String.length
 
             writeLine $"Result: {totalInstructions}"

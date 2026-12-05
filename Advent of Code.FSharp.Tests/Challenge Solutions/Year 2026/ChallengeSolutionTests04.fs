@@ -88,4 +88,4 @@ module ChallengeSolutionTests04 =
         challengeSolution.SolveSecondPart()
 
         // Assert
-        writeLineFake.VerifyCalledContainingInt (-1) 1
+        writeLineFake.VerifyCalledContainingInt 1919 1
