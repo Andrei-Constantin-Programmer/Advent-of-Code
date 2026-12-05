@@ -14,7 +14,7 @@ type FSharpSolutionMapper(console: IConsole, serviceProvider: IServiceProvider) 
     
     let years = Assembly.GetExecutingAssembly().GetTypes()
                     |> Array.filter (fun t -> t.Namespace <> null && t.Namespace.StartsWith(yearNamespacePrefix))
-                    |> Array.map (fun t -> t.Namespace.Split('_') |> Array.last |> parseInt)
+                    |> Array.map (fun t -> t.Namespace.Split('_') |> Array.last |> String.tryParseInt)
                     |> Array.choose id
                     |> Array.distinct
                     

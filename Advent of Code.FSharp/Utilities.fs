@@ -1,15 +1,10 @@
 ﻿module Advent_of_Code.FSharp.Utilities
 
 open System
+open System.Text.RegularExpressions
 
 // https://www.fssnip.net/4o/title/High-precedence-right-associative-backward-pipe
 let inline (^<|) f a = f a
-
-let parseInt : string -> int option =
-    Int32.TryParse
-    >> function
-        | true, value -> Some value
-        | false, _    -> None
 
 let failwithMalformedInput() = failwith "Malformed input"
 
@@ -38,3 +33,57 @@ module List =
 
     let asPermutations list =
         list |> Seq.asPermutations |> List.ofSeq
+
+    let allButLast list =
+        List.take (max 0 (List.length list - 1)) list
+
+let (|Regex|_|) pattern input =
+    let result = Regex.Match(input, pattern)
+
+    match result.Success with
+    | false -> None
+    | true ->
+        result.Groups
+        |> Seq.cast<Group>
+        |> Seq.skip 1
+        |> Seq.map _.Value
+        |> Seq.toList
+        |> Some
+
+module Int =
+    let toBase (b: int) (x: int) =
+        Convert.ToString(x, b)
+
+module String =
+    let split (separator: char) (s: string) =
+        s.Split separator
+
+    let tryParseInt : string -> int option =
+        Int32.TryParse
+        >> function
+            | true, value -> Some value
+            | false, _    -> None
+
+    let parseInt : string -> int =
+        Int32.Parse
+
+    let replace (toReplace: char) (replacement: char) (s: string) =
+        s.Replace(toReplace, replacement)
+
+module CharList =
+
+    let toString =
+        List.toArray
+        >> System.String
+
+    let ofString =
+        Seq.toList
+        
+    let tryParseInt : char list -> int option =
+        toString >> String.tryParseInt
+
+    let parseInt : char list -> int =
+        toString >> String.parseInt
+
+    let ofInt : int -> char list =
+        string >> Seq.toList
