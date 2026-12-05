@@ -6,8 +6,11 @@ open System
 open Advent_of_Code.FSharp.Utilities
 open Advent_of_Code.Shared
 open Advent_of_Code.Shared.Utilities
+open System.Collections.Generic
 
 module ChallengeSolution05 =
+
+    let initialDisplay = ['0']
 
     type Button =
         | ValueButton of char
@@ -26,6 +29,11 @@ module ChallengeSolution05 =
         | Regex @"[oct]"  [] -> OctalButton
         | Regex @"[bksp]" [] -> BackspaceButton
         | unknownPattern -> failwith $"Cannot parse button {unknownPattern}"
+
+    let parseButtons =
+        String.split ' '
+        >> Array.map parseButton
+        >> Array.toList
 
     let tryApplyButton button (display: char list) =
         match button with
@@ -70,40 +78,60 @@ module ChallengeSolution05 =
                 else 
                     Some list
 
-    let getValueButtonValues =
-        List.choose (function | ValueButton x -> Some x | _ -> None)
+    let getPossibleValuesWithMaxPresses displayCondition maxPresses buttons =
 
-    let getPossibleValues maxPresses buttons =
-        let rec innerLoop press (pressesSoFar: Button list) display =
-            display ::
-                (if press >= maxPresses then
+        let valuesDiscovered = Dictionary<char list, int>()
+
+        let rec innerLoop press display =
+            match valuesDiscovered.TryGetValue display with
+            | true, presses when presses <= press -> []
+            | _ ->
+                if display |> displayCondition |> not then
                     []
+                elif press >= maxPresses then
+                    valuesDiscovered[display] <- press
+                    display |> List.singleton
                 else
-                    buttons
-                    |> List.collect (fun button -> 
-                        tryApplyButton button display
-                        |> function
-                        | None -> []
-                        | Some nextDisplay -> innerLoop (press + 1) (pressesSoFar @ [button]) nextDisplay))
+                    valuesDiscovered[display] <- press
+                    
+                    let nextPresses =
+                        buttons
+                        |> List.collect (fun button -> 
+                            tryApplyButton button display
+                            |> function
+                            | None -> []
+                            | Some nextDisplay -> innerLoop (press + 1) nextDisplay)
 
-        innerLoop 0 [] ['0']
+                    display :: nextPresses
+
+        innerLoop 0 initialDisplay |> ignore
+
+        valuesDiscovered.Keys |> Seq.toList
+
+    let sumDisplayValues =
+        List.map CharList.parseInt
+        >> List.sum
 
     type Solution(getInput: unit -> string list, writeLine: string -> unit) =
         member _.SolveFirstPart() =
+            let maxPresses = 3
             let sum =
                 getInput()[0]
-                |> String.split ' '
-                |> Array.map parseButton
-                |> Array.toList
-                |> getPossibleValues 3
-                |> List.map CharList.parseInt
-                |> List.distinct
-                |> List.sum
+                |> parseButtons
+                |> getPossibleValuesWithMaxPresses (fun _ -> true) maxPresses
+                |> sumDisplayValues
 
             writeLine $"Result: {sum}"
 
         member _.SolveSecondPart() : unit =
-            writeLine $"Result: {0}"
+            let maxDisplaySize = 4
+            let sum =
+                getInput()[0]
+                |> parseButtons
+                |> getPossibleValuesWithMaxPresses (List.length >> (>=) maxDisplaySize) Int32.MaxValue
+                |> sumDisplayValues
+
+            writeLine $"Result: {sum}"
 
     type ChallengeSolution05(console: IConsole, reader: ISolutionReader<ChallengeSolution05>) =
         inherit ChallengeSolution<ChallengeSolution05>(console, reader)
