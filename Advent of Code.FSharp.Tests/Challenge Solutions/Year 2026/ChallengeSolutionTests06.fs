@@ -10,6 +10,11 @@ module ChallengeSolutionTests06 =
 
     let getSampleInput() : string list =
         [
+            "7"
+            "1|11,20"
+            "2|10,22"
+            "3|12,20"
+            ""
             "7-8"
             "6-9,8"
             "1-4,6"
@@ -47,7 +52,7 @@ module ChallengeSolutionTests06 =
         // Assert
         writeLineFake.VerifyCalledContainingInt 1555 1
 
-    [<Fact(Skip = TestHelpers.NotYetFinished)>]
+    [<Fact>]
     let ``SolveSecondPart with sample input`` () =
         // Arrange
         let writeLineFake = WriteLineFake()
@@ -58,9 +63,9 @@ module ChallengeSolutionTests06 =
         challengeSolution.SolveSecondPart()
 
         // Assert
-        writeLineFake.VerifyCalledContainingInt (-1) 1
+        writeLineFake.VerifyCalledContaining "12,22" 1
 
-    [<Fact(Skip = TestHelpers.NotYetFinished)>]
+    [<Fact>]
     let ``SolveSecondPart with real input``() =
         // Arrange
         let writeLineFake = WriteLineFake()
@@ -71,4 +76,4 @@ module ChallengeSolutionTests06 =
         challengeSolution.SolveSecondPart()
 
         // Assert
-        writeLineFake.VerifyCalledContainingInt (-1) 1
+        writeLineFake.VerifyCalledContaining "30,50" 1

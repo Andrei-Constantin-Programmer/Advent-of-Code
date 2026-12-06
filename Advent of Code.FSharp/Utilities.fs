@@ -95,3 +95,21 @@ module CharList =
 module Option =
     let failwith message =
         Option.defaultWith (fun _ -> failwith message)
+
+[<AutoOpen>]
+module Coordinates =
+    type Row = 
+        | Row of int
+        static member (-) (Row a, Row b) = Row (a - b)
+        static member (+) (Row a, Row b) = Row (a + b)
+        static member (+) (Row a, scalar: int) = Row (a + scalar)
+        static member (*) (Row a, scalar: int) = Row (a * scalar)
+        member this.Value = this |> fun (Row value) -> value
+
+    type Col = 
+        | Col of int
+        static member (-) (Col a, Col b) = Col (a - b)
+        static member (+) (Col a, Col b) = Col (a + b)
+        static member (+) (Col a, scalar: int) = Col (a + scalar)
+        static member (*) (Col a, scalar: int) = Col (a * scalar)
+        member this.Value = this |> fun (Col value) -> value
