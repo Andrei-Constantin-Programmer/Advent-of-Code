@@ -43,7 +43,7 @@ module ChallengeSolution06 =
         let readLightGrid : string list -> LightGrid =
             List.map parseConnectionLine
             >> List.collect (fun (lightId, connections) -> 
-                List.allPairsOrdered [lightId] connections)
+                List.allPairsBidirectional [lightId] connections)
             >> List.groupBy fst
             >> List.map (fun (lightId, connections) ->
                 lightId, connections |> Seq.map snd |> Set)

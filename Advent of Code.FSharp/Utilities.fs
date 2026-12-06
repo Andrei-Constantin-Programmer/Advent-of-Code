@@ -8,16 +8,22 @@ let inline (^<|) f a = f a
 
 let failwithMalformedInput() = failwith "Malformed input"
 
-let modulo m n = (n % m + m) % m
+let modulo m n = 
+    let remainder = n % m
+
+    if remainder < 0 then 
+        remainder + m
+    else 
+        remainder
 
 let inline countIf boolValue =
     if boolValue then 1 else 0
 
 module Seq =
     let countWhere predicate =
-        Seq.sumBy (fun x -> if predicate x then 1 else 0)
+        Seq.sumBy (predicate >> countIf)
 
-    let asPermutations (sequence: 'a seq) : ('a * 'a) seq =
+    let asPairPermutations (sequence: 'a seq) : ('a * 'a) seq =
         let arr = Seq.toArray sequence
 
         seq {
@@ -29,15 +35,15 @@ module Seq =
 
 module List =
     let countWhere predicate =
-        List.sumBy (fun x -> if predicate x then 1 else 0)
+        List.sumBy (predicate >> countIf)
 
-    let asPermutations list =
-        list |> Seq.asPermutations |> List.ofSeq
+    let asPairPermutations list =
+        list |> Seq.asPairPermutations |> List.ofSeq
 
     let allButLast list =
         List.take (max 0 (List.length list - 1)) list
 
-    let allPairsOrdered list1 list2 =
+    let allPairsBidirectional list1 list2 =
         List.allPairs list1 list2
         @ List.allPairs list2 list1
 
@@ -55,8 +61,22 @@ let (|Regex|_|) pattern input =
         |> Some
 
 module Int =
-    let toBase (b: int) (x: int) =
-        Convert.ToString(x, b)
+    
+    type Base =
+        | Binary
+        | Octal
+        | Decimal
+        | Hexadecimal
+
+    module Base =
+        let toInt = function
+            | Binary -> 2
+            | Octal -> 8
+            | Decimal -> 10
+            | Hexadecimal -> 16
+
+    let toBase (b: Base) (x: int) =
+        Convert.ToString(x, b |> Base.toInt)
 
 module String =
     let split (separator: char) (s: string) =
@@ -80,7 +100,7 @@ module CharList =
         List.toArray
         >> System.String
 
-    let ofString =
+    let ofString : string -> char list =
         Seq.toList
         
     let tryParseInt : char list -> int option =
@@ -90,7 +110,7 @@ module CharList =
         toString >> String.parseInt
 
     let ofInt : int -> char list =
-        string >> Seq.toList
+        string >> ofString
 
 module Option =
     let failwith message =

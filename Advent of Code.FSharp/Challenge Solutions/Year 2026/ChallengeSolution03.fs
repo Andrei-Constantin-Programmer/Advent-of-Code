@@ -71,7 +71,7 @@ module ChallengeSolution03 =
 
             let squares : int =
                 treeSet
-                |> Seq.asPermutations
+                |> Seq.asPairPermutations
                 |> Seq.sumBy (fun ((row1, col1), (row2, col2)) ->
                     let rowDisplacement = row2.Value - row1.Value
                     let colDisplacement = col2.Value - col1.Value

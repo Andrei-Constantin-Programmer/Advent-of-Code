@@ -7,6 +7,7 @@ open Advent_of_Code.FSharp.Utilities
 open Advent_of_Code.Shared
 open Advent_of_Code.Shared.Utilities
 open System.Collections.Generic
+open Advent_of_Code.FSharp.Utilities.Int
 
 module ChallengeSolution05 =
 
@@ -68,7 +69,7 @@ module ChallengeSolution05 =
         | OctalButton ->
             display
             |> CharList.parseInt
-            |> Int.toBase 8
+            |> Int.toBase Base.Octal
             |> CharList.ofString
             |> Some
         | BackspaceButton ->
