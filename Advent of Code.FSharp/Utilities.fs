@@ -37,6 +37,10 @@ module List =
     let allButLast list =
         List.take (max 0 (List.length list - 1)) list
 
+    let allPairsOrdered list1 list2 =
+        List.allPairs list1 list2
+        @ List.allPairs list2 list1
+
 let (|Regex|_|) pattern input =
     let result = Regex.Match(input, pattern)
 
@@ -87,3 +91,7 @@ module CharList =
 
     let ofInt : int -> char list =
         string >> Seq.toList
+
+module Option =
+    let failwith message =
+        Option.defaultWith (fun _ -> failwith message)
