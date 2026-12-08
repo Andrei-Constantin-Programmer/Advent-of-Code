@@ -6,6 +6,11 @@ open System.Text.RegularExpressions
 // https://www.fssnip.net/4o/title/High-precedence-right-associative-backward-pipe
 let inline (^<|) f a = f a
 
+let swap (a: 'a byref) (b: 'a byref) =
+    let temp = a
+    a <- b
+    b <- temp
+
 let failwithMalformedInput() = failwith "Malformed input"
 
 let modulo m n = 
@@ -67,7 +72,6 @@ let (|StartsWith|_|) (string: string) (input: string) =
         None
 
 module Int =
-    
     type Base =
         | Binary
         | Octal
@@ -83,6 +87,10 @@ module Int =
 
     let toBase (b: Base) (x: int) =
         Convert.ToString(x, b |> Base.toInt)
+
+module Float =
+    let toIntRounded : float -> int =
+        round >> int
 
 module String =
     let split (separator: char) (s: string) =
