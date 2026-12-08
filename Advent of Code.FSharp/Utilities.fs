@@ -103,6 +103,14 @@ module String =
     let replace (toReplace: char) (replacement: char) (s: string) =
         s.Replace(toReplace, replacement)
 
+    let ofSeq : char seq -> string =
+        Array.ofSeq 
+        >> System.String
+
+    let rev : string -> string =
+        Seq.rev 
+        >> ofSeq
+
 module CharList =
 
     let toString =
