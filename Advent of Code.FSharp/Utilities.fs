@@ -60,6 +60,12 @@ let (|Regex|_|) pattern input =
         |> Seq.toList
         |> Some
 
+let (|StartsWith|_|) (string: string) (input: string) =
+    if input.StartsWith string then
+        input.Remove(0, string.Length) |> Some
+    else
+        None
+
 module Int =
     
     type Base =
@@ -80,6 +86,9 @@ module Int =
 
 module String =
     let split (separator: char) (s: string) =
+        s.Split separator
+
+    let splitByString (separator: string) (s: string) =
         s.Split separator
 
     let tryParseInt : string -> int option =
@@ -124,6 +133,7 @@ module Coordinates =
         static member (+) (Row a, Row b) = Row (a + b)
         static member (+) (Row a, scalar: int) = Row (a + scalar)
         static member (*) (Row a, scalar: int) = Row (a * scalar)
+        static member (/) (Row a, scalar: int) = Row (a / scalar)
         member this.Value = this |> fun (Row value) -> value
 
     type Col = 
@@ -132,4 +142,5 @@ module Coordinates =
         static member (+) (Col a, Col b) = Col (a + b)
         static member (+) (Col a, scalar: int) = Col (a + scalar)
         static member (*) (Col a, scalar: int) = Col (a * scalar)
+        static member (/) (Col a, scalar: int) = Col (a / scalar)
         member this.Value = this |> fun (Col value) -> value

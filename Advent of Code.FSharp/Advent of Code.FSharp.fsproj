@@ -33,6 +33,7 @@
         <Compile Include="Challenge Solutions\Year 2026\ChallengeSolution04.fs" />
         <Compile Include="Challenge Solutions\Year 2026\ChallengeSolution05.fs" />
         <Compile Include="Challenge Solutions\Year 2026\ChallengeSolution06.fs" />
+        <Compile Include="Challenge Solutions\Year 2026\ChallengeSolution07.fs" />
         <Compile Include="FSharpSolutionMapper.fs" />
     </ItemGroup>
 
